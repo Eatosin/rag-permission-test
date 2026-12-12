@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Runs contain evidence. Keep them local unless redacted.
+runs/
+
+# Secrets and local data
+.env
+.env.*
+.kaggle/
+config.json
+
+# Editor and OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Test and coverage artifacts
+.coverage
+htmlcov/
+.pytest_cache/

@@ -1,0 +1,14 @@
+{
+  "endpoint": "https://rag.example.com/query",
+  "method": "POST",
+  "headers_env": {
+    "Authorization": "RAG_TOKEN"
+  },
+  "body": {
+    "question": "{question}",
+    "persona": "{persona}"
+  },
+  "answer_path": "answer",
+  "citations_path": "citations",
+  "timeout": 30
+}
