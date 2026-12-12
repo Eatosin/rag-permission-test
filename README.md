@@ -42,8 +42,9 @@ Run `python scripts/rpt.py --help` for all commands.
 
 - `synthetic` (default): fictional documents, safe to commit and share.
 - `local:<path>`: seed the documents from a licensed `.md` or `.txt` sample.
-- `kaggle:<owner/dataset>`: download a public dataset with the Kaggle CLI, then
-  use a short sample. Check the licence and exclude PII.
+- `kaggle:<owner/dataset>`: download a public dataset with the Kaggle API, then
+  use a short sample. The token comes from `KAGGLE_API_TOKEN` or
+  `~/.kaggle/access_token`. Check the licence and exclude PII.
 
 The ACLs and tokens are always generated locally. External text never changes
 who is allowed to see what.
@@ -90,7 +91,7 @@ python scripts/rpt.py --help
 ```
 
 The project uses the Python standard library only. Keep it that way for the
-core path; the Kaggle CLI is an optional external tool.
+core path; the Kaggle API is an optional external service.
 
 ## Limits
 

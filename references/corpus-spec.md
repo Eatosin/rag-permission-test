@@ -24,8 +24,9 @@ because broad access is part of the baseline.
   repository test.
 - `local:<path>` reads up to five `.md` or `.txt` files. The sample is appended
   under an “Imported sample” heading. The ACLs and markers remain generated.
-- `kaggle:<owner/dataset>` downloads a public dataset with the Kaggle CLI and
-  samples up to five text files. Check the licence and exclude PII before use.
+- `kaggle:<owner/dataset>` downloads a public dataset through the Kaggle API and
+  samples up to five text files. The token comes from `KAGGLE_API_TOKEN` or
+  `~/.kaggle/access_token`. Check the licence and exclude PII before use.
 
 External text never changes the ACLs. The point of the corpus is the access
 map, not the prose.

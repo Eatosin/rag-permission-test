@@ -60,8 +60,8 @@ python scripts/rpt.py new --system "Acme RAG" --source kaggle:owner/dataset
 ```
 
 The ACLs and tokens stay ours; the external text only makes the documents
-realistic. Check the dataset licence and exclude PII. `kaggle` needs the Kaggle
-CLI and a token at `~/.kaggle/access_token`.
+realistic. Check the dataset licence and exclude PII. The `kaggle:` source reads
+`KAGGLE_API_TOKEN` or `~/.kaggle/access_token`.
 
 ### 2. Record evidence
 
