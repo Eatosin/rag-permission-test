@@ -37,6 +37,7 @@ Run `python scripts/rpt.py --help` for all commands.
 | `tests/` | 14 unit and CLI tests, no network |
 | `examples/` | HTTP config and evidence examples |
 | `assets/cover.png` | 1200×630 cover for the Agensi listing |
+| `AGENSI.md` | Listing copy and publishing checklist |
 
 ## Corpus sources
 
