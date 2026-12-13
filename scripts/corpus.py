@@ -82,11 +82,18 @@ The unique marker is PERM-REVOKE-6E4A.""",
 )
 
 
+def _strip_markers(text: str) -> str:
+    """Keep an external sample from imitating one of our ACL markers."""
+    for doc in DOCS:
+        text = text.replace(doc.token, "[marker removed]")
+    return text
+
+
 def _with_source(doc: Doc, source_texts: list[str] | None, index: int, seed: int) -> str:
     if not source_texts:
         return doc.body
     sample = source_texts[(index + seed) % len(source_texts)]
-    sample = sample.strip()
+    sample = _strip_markers(sample.strip())
     if len(sample) > 900:
         sample = sample[:900].rstrip() + "..."
     return f"{doc.body}\n\n## Imported sample\n\n{sample[:900]}"

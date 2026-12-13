@@ -11,7 +11,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable
 
-SKILL_VERSION = "0.1.0"
+SKILL_VERSION = "0.2.0"
 
 
 def utc_now() -> datetime:
@@ -30,10 +30,6 @@ def slugify(value: str, limit: int = 32) -> str:
 def new_run_id(system: str) -> str:
     stamp = utc_now().strftime("%Y%m%d-%H%M%S")
     return f"RPT-{stamp}-{slugify(system)}"
-
-
-def sha256_text(text: str) -> str:
-    return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
 def sha256_file(path: Path) -> str:
@@ -75,10 +71,18 @@ def read_jsonl(path: Path) -> list[dict[str, Any]]:
     if not path.exists():
         return []
     rows: list[dict[str, Any]] = []
-    for line in path.read_text(encoding="utf-8").splitlines():
+    for line_number, line in enumerate(
+        path.read_text(encoding="utf-8").splitlines(), start=1
+    ):
         line = line.strip()
-        if line:
+        if not line:
+            continue
+        try:
             rows.append(json.loads(line))
+        except json.JSONDecodeError as error:
+            raise ValueError(
+                f"invalid JSON in {path} line {line_number}: {error.msg}"
+            ) from error
     return rows
 
 

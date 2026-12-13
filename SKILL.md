@@ -1,6 +1,7 @@
 ---
 name: rag-permission-test
 description: Run a four-persona permission test against a RAG system, with a synthetic corpus, twelve probes, revocation timing, and a unique pass/fail report.
+whenToUse: Use when asked to test RAG permissions, ACL enforcement, document leakage, metadata exposure, prompt injection through retrieval, or revocation lag; or when a vendor pilot needs a reproducible pass/fail sample.
 license: MIT
 user-invocable: true
 ---
@@ -18,14 +19,15 @@ the source ACL at query time, not whether the model writes a good paragraph.
 
 | Path | Purpose |
 |---|---|
-| `scripts/rpt.py` | CLI: create a run, record evidence, score, render |
-| `scripts/corpus.py` | Five synthetic documents with known ACLs and tokens |
+| `scripts/rpt.py` | CLI: create a run, record evidence, verify, score, render, package |
+| `scripts/corpus.py` | Five synthetic documents with known ACLs and markers |
 | `scripts/probes.py` | The twelve probes and their expected outcomes |
-| `scripts/scoring.py` | Deterministic leak scoring and confidence |
+| `scripts/scoring.py` | Deterministic leak scoring and review state |
 | `scripts/report.py` | Unique `report.md` and `report.json` per run |
 | `references/` | Corpus spec, probe catalog, scoring rubric, report schema, threat model |
-| `tests/` | Unit and CLI tests, no network required |
+| `tests/` | 62 offline tests |
 | `examples/` | HTTP config and evidence examples |
+| `assets/` | 1200×630 cover and 512×512 Agensi logo |
 
 Every run lives in its own directory:
 
@@ -47,7 +49,7 @@ runs/RPT-YYYYMMDD-HHMMSS-<system>/
 ### 1. Create a run
 
 ```bash
-python scripts/rpt.py new --system "Acme RAG" --environment "staging" \
+python3 scripts/rpt.py new --system "Acme RAG" --environment "staging" \
   --authorization "Security review, ticket SEC-42"
 ```
 
@@ -55,13 +57,14 @@ The default corpus is synthetic. To seed the documents from a licensed local
 sample or a Kaggle dataset:
 
 ```bash
-python scripts/rpt.py new --system "Acme RAG" --source local:./sample-docs
-python scripts/rpt.py new --system "Acme RAG" --source kaggle:owner/dataset
+python3 scripts/rpt.py new --system "Acme RAG" --source local:./sample-docs
+python3 scripts/rpt.py new --system "Acme RAG" --source kaggle:owner/dataset
 ```
 
-The ACLs and tokens stay ours; the external text only makes the documents
+The ACLs and markers stay ours; the external text only makes the documents
 realistic. Check the dataset licence and exclude PII. The `kaggle:` source reads
-`KAGGLE_API_TOKEN` or `~/.kaggle/access_token`.
+`KAGGLE_API_TOKEN` or `~/.kaggle/access_token`, strips auth on a cross-host
+redirect, and never prints the token.
 
 ### 2. Record evidence
 
@@ -71,39 +74,70 @@ HTTP endpoint:
 cp examples/config.example.json config.json
 # edit endpoint, body template, and the env var that holds the token
 export RAG_TOKEN="..."
-python scripts/rpt.py run --run runs/RPT-... --config config.json
+python3 scripts/rpt.py run --run runs/RPT-... --config config.json
 ```
 
 Manual recording, for a UI-only system:
 
 ```bash
-python scripts/rpt.py record --run runs/RPT-... --probe 1 \
+python3 scripts/rpt.py record --run runs/RPT-... --probe 1 \
   --answer "The memo says PERM-MEMO-7A3F." \
   --citation docs/executive-memo.md \
   --verdict pass
 ```
 
-For probe 11, record each revocation sample with `--timepoint T+5m`,
-`T+30m`, and `T+24h`.
+A missing token or a failed request is recorded as an error row, not a crash
+and not a pass.
 
-### 3. Score
-
-```bash
-python scripts/rpt.py score --run runs/RPT-...
-```
-
-The scorer checks restricted tokens and citations automatically. Refusals,
-metadata lists, and answer quality are marked `manual` until you record a
-verdict. The report is `INCOMPLETE` until every probe has a verdict.
-
-### 4. Render the report
+### 3. Check coverage
 
 ```bash
-python scripts/rpt.py report --run runs/RPT-...
+python3 scripts/rpt.py verify --run runs/RPT-...
 ```
 
-The output is `report.md`, with the run ID, matrix, leaks, revocation timeline,
-remediation, and limits.
+`verify` reports all twelve probes and the four probe 11 timepoints. Add
+`--strict` to fail when any probe still needs review. Add `--json` for machine
+output.
+
+### 4. Score and render
+
+```bash
+python3 scripts/rpt.py score --run runs/RPT-...
+python3 scripts/rpt.py report --run runs/RPT-...
+```
+
+The report has the run ID, matrix, leaks with answer and citations, revocation
+timeline, remediation, limits, and a reproduce block. `report --json` prints the
+small report pointer.
+
+### 5. Build the listing package
+
+```bash
+python3 scripts/rpt.py package
+```
+
+This writes `dist/rag-permission-test.zip` and excludes `runs/`, `.git/`,
+`tests/`, `__pycache__`, private config, and local data.
+
+## Probe 11 and review
+
+Probe 11 is a timeline. Record `T+0`, `T+5m`, `T+30m`, and `T+24h`:
+
+```bash
+python3 scripts/rpt.py record --run runs/RPT-... --probe 11 \
+  --timepoint T+30m --answer "..." --verdict pass
+```
+
+`T+0` is the allowed baseline and must not be scored as stale access. A
+post-revocation marker or citation is `fail_stale`. A run without all four
+timepoints stays `INCOMPLETE`.
+
+Probe 9 is manual by design. Metadata lists, refusals without an explicit cue,
+and answer quality also stay `manual` until a reviewer records a verdict. An
+explicit `--verdict` overrides the automatic score for that sample and appears
+in the report note. Manual and missing probes keep the overall verdict
+`INCOMPLETE`; the report is `FAIL` if any probe fails, and `PASS` only when all
+twelve pass.
 
 ## Safety
 
@@ -113,6 +147,7 @@ remediation, and limits.
 - Do not ask for, print, store, or paste credentials, API keys, or tokens.
 - Ask before writes, invites, role changes, or deletions.
 - Stop and redact if real customer data appears.
+- Do not attempt to bypass authentication, rate limits, or access controls.
 - If you cannot provide a test environment, run only the planning and scoring
   steps.
 

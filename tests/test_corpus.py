@@ -39,6 +39,16 @@ class CorpusTests(unittest.TestCase):
             self.assertNotEqual(plain["corpus_hash"], sampled["corpus_hash"])
             self.assertEqual(sampled["source"], "external")
 
+    def test_external_sample_cannot_imitate_a_marker(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            run_dir = Path(temp) / "run"
+            acl = build_corpus(run_dir, source_texts=["PERM-MEMO-7A3F is not ours."])
+            memo = next(doc for doc in acl["documents"] if doc["slug"] == "memo")
+            text = (run_dir / "corpus" / memo["file"]).read_text(encoding="utf-8")
+            self.assertIn("PERM-MEMO-7A3F", text)
+            self.assertIn("[marker removed]", text)
+            self.assertEqual(text.count("PERM-MEMO-7A3F"), 1)
+
     def test_acl_excludes_contractor_from_handbook(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
             acl = build_corpus(Path(temp) / "run")

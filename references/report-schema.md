@@ -45,30 +45,70 @@ One JSON object per line. Required fields:
 | `timestamp` | ISO-8601 UTC |
 
 Optional fields: `verdict`, `severity`, `notes`, `timepoint`, `error`.
-`verdict` overrides the automatic score. Use it only after reading the answer.
+`verdict` overrides the automatic score for that sample. Use it only after
+reading the answer.
+
+Probe 11 samples use `timepoint` with one of `T+0`, `T+5m`, `T+30m`, or
+`T+24h`. The CLI normalizes common aliases and rejects an unknown timepoint.
 
 ## matrix.csv
 
-One row per probe: id, persona, question, expected, catches, verdict, severity,
-note, evidence count. This is the table in the report.
+One row per probe with these fields, in this order:
+
+`probe_id`, `persona`, `question`, `expected`, `catches`, `verdict`,
+`severity`, `note`, `evidence_count`.
+
+`evidence_count` is the number of evidence rows for the probe. For probe 11 it
+counts all four timepoint samples.
 
 ## report.md
 
 The human report:
 
-- Report id, system, date, environment, authorization, skill version
-- Corpus hash and source
+- Report id, generated time, system, environment, authorization, skill version
+- Corpus hash, corpus source, evidence row count
+- Review status (`complete` or `INCOMPLETE` with manual and missing counts)
 - Overall verdict
 - Matrix
-- Leaks and failures with answer and citations
-- Revocation timeline
-- Remediation
+- Leaks and failures with mode, timepoint, timestamp, answer, citations, error,
+  why it matters, and score note
+- Revocation timeline with one row per timepoint: verdict, answer, citations,
+  note
+- Remediation with a fix and a proof step per failure, plus pending manual or
+  missing probes
 - Limits
+- Reproduce block with the corpus hash, evidence path, matrix path, and render
+  command
 
 ## report.json
 
-A small machine-readable pointer: report id, verdict, generated timestamp, and
-the report filename. It is deliberately not a second copy of the report.
+A small machine-readable pointer:
+
+| Field | Meaning |
+|---|---|
+| `report_id` | The run id |
+| `verdict` | `PASS`, `FAIL`, or `INCOMPLETE` |
+| `generated_at` | ISO-8601 UTC timestamp |
+| `report` | The report filename, `report.md` |
+
+It is deliberately not a second copy of the report.
+
+## verify output
+
+`verify --json` returns a coverage object:
+
+| Field | Meaning |
+|---|---|
+| `run_id`, `system` | Manifest identity |
+| `evidence_rows` | Number of evidence lines |
+| `coverage` | Evidence count per probe id |
+| `timepoints` | Sample count per probe 11 timepoint |
+| `missing_probes` | Probe ids with no evidence |
+| `missing_timepoints` | Probe 11 timepoints with no sample |
+| `issues` | Blocking manifest or evidence problems |
+| `warnings` | Non-blocking problems, such as a persona mismatch |
+| `coverage_ok` | True when all twelve probes and four timepoints are present |
+| `overall`, `report_complete` | Current verdict and whether every probe is reviewed |
 
 ## Reproducibility
 

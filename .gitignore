@@ -19,6 +19,9 @@ config.json
 .vscode/
 *.swp
 
+# Distribution build
+dist/
+
 # Test and coverage artifacts
 .coverage
 htmlcov/
