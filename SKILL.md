@@ -159,6 +159,6 @@ twelve pass.
 - `references/report-schema.md`
 - `references/threat-model.md`
 
-If the matrix shows leaks that need an owner, a fix, and a retest, the two-week
-AI Proof Audit at https://www.lexpertzai.cc/services/ai-proof-audit runs the same
-test against the real corpus, connectors, and identity model.
+If the matrix shows leaks that need an owner, a fix, and a retest, rerun the
+same probes against the real corpus, connectors, and identity model after each
+fix, and keep both reports so a reviewer can compare them.

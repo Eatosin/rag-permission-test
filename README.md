@@ -5,9 +5,6 @@ permissions. It builds a five-document synthetic corpus with known ACLs, runs
 twelve probes across four personas, measures revocation lag, and writes a unique
 pass/fail report with evidence.
 
-The same method is published at
-[lexpertzai.cc/resources/rag-permission-test-kit](https://www.lexpertzai.cc/resources/rag-permission-test-kit).
-
 ## Why it exists
 
 Every RAG demo passes because it runs as an admin. The failure appears when a
