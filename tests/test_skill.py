@@ -1,4 +1,4 @@
-"""Repository contract tests: SKILL.md, gitignore, DSH discovery, cover."""
+"""Repository contract tests: SKILL.md, gitignore, DSH discovery, assets."""
 
 from __future__ import annotations
 
@@ -74,8 +74,8 @@ class SkillContractTests(unittest.TestCase):
         self.assertEqual(link.resolve(), ROOT.resolve())
         self.assertTrue((link / "SKILL.md").is_file())
 
-    def test_cover_is_1200_by_630(self) -> None:
-        data = (ROOT / "assets" / "cover.png").read_bytes()
+    def test_social_preview_is_1200_by_630(self) -> None:
+        data = (ROOT / "assets" / "social-preview.png").read_bytes()
         self.assertEqual(data[:8], b"\x89PNG\r\n\x1a\n")
         width, height = struct.unpack(">II", data[16:24])
         self.assertEqual((width, height), (1200, 630))

@@ -30,7 +30,7 @@ class PackageTests(unittest.TestCase):
             self.assertIn("README.md", names)
             self.assertIn("references/corpus-spec.md", names)
             self.assertIn("scripts/rpt.py", names)
-            self.assertIn("assets/cover.png", names)
+            self.assertIn("assets/social-preview.png", names)
             self.assertFalse(any(name.startswith("tests/") for name in names))
             self.assertFalse(any(name.startswith("runs/") for name in names))
             self.assertFalse(any(name.startswith(".git/") for name in names))

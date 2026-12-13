@@ -21,8 +21,8 @@
 - External samples cannot imitate the corpus ACL markers.
 - Added `SECURITY.md`, DSH discovery at `.dsh/skills/rag-permission-test`, and
   62 offline tests.
-- Rebuilt the Agensi cover with the correct 12-cell, 11-pass/1-fail matrix and
-  added a 512×512 square logo.
+- Replaced the poster-style cover with a standard 512×512 logo and a
+  1200×630 social preview, both with the 12-cell, 11-pass/1-fail matrix.
 
 ## 0.1.0
 

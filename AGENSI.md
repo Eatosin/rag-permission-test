@@ -110,8 +110,8 @@ metadata leak, synthetic corpus
 
 **Logo:** `assets/logo.png` (512×512, square, under 5 MB)
 
-**Cover:** `assets/cover.png` (1200×630; use for the site or social preview, not
-the Agensi logo field)
+**Social preview:** `assets/social-preview.png` (1200×630; use for the site
+or social card, not the Agensi logo field)
 
 **ZIP:** `dist/rag-permission-test.zip` (built by `python3 scripts/rpt.py
 package`; 30 files, under 1 MB, `SKILL.md` at the root)
@@ -159,7 +159,8 @@ package`; 30 files, under 1 MB, `SKILL.md` at the root)
 1. Run `python3 scripts/rpt.py package` and confirm
    `dist/rag-permission-test.zip` is under 50 MB with `SKILL.md` at the root.
 2. Go to `agensi.io/dashboard/submit` and upload the ZIP.
-3. Upload `assets/logo.png` as the logo. Paste the name, summary, description,
+3. Upload `assets/logo.png` as the logo. Use `assets/social-preview.png` for the
+   site or social card. Paste the name, summary, description,
    see-it-in-action, compatibility, categories, tags, keywords, use cases,
    permissions, and FAQ above.
 4. Set the price to Free.

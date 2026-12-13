@@ -27,7 +27,7 @@ the source ACL at query time, not whether the model writes a good paragraph.
 | `references/` | Corpus spec, probe catalog, scoring rubric, report schema, threat model |
 | `tests/` | 62 offline tests |
 | `examples/` | HTTP config and evidence examples |
-| `assets/` | 1200×630 cover and 512×512 Agensi logo |
+| `assets/` | 512×512 logo and 1200×630 social preview |
 
 Every run lives in its own directory:
 
