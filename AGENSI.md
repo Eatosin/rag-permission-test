@@ -183,32 +183,19 @@ Use the Agensi dashboard or the creator MCP tools (`update_skill`,
    a new ZIP.
 6. Keep the listing free and do not add off-platform links to buyer-read fields.
 
-## Portfolio badge
+## Portfolio distribution
 
-Use this HTML in the portfolio's `#agent-skill` section, where inline styles
-work:
+The listing is live, but the Agensi link, badge, and MCP block must not appear on
+the public lexpertzai.cc page. The link is the subscriber reward. It is delivered
+only in the request email, together with the PDF, the connect commands, and one
+prompt to start the test.
 
-```html
-<a href="https://www.agensi.io/skills/rag-permission-test" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:9999px;background:#1f6feb;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:14px;text-decoration:none;line-height:1;border:1px solid #1a5fcc"><span style="font-weight:600">RAG Permission Test</span><span style="opacity:.85">on Agensi</span></a>
-```
+The public kit page may say the skill is live and that the link plus the
+one-minute setup arrive by email. It must not reveal the listing URL, the MCP
+command, or the skill repository link.
 
-The repo README uses a plain Markdown link because GitHub strips inline styles
-and `target` attributes.
-
-## Portfolio and distribution
-
-The listing is live. Add the Agensi link and this MCP block to the portfolio's
-`#agent-skill` section:
-
-```text
-Connect Agensi once:
-claude mcp add --transport http agensi https://mcp.agensi.io/mcp/auth
-
-Then ask your agent:
-Use the RAG Permission Test skill.
-```
-
-The block is now allowed because the listing exists.
+Do not add the old portfolio badge HTML. If the public page needs a visual trust
+signal, use "Security scanned. Free to use." without the listing URL.
 
 ## Do not
 

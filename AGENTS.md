@@ -1,7 +1,8 @@
 # Agent instructions
 
 This repo is the dedicated home of the RAG Permission Test skill. The public
-site links to it as the free lead magnet. Keep the skill usable by Claude Code,
+kit page describes the skill; the Agensi listing link is delivered only in the
+requester email, never linked publicly. Keep the skill usable by Claude Code,
 Codex, Gemini, Cursor, OpenCode, DSH, and Agensi.
 
 ## Rules
@@ -33,4 +34,5 @@ python scripts/rpt.py new --system "Demo RAG" --out /tmp/rpt-runs
 3. Run one end-to-end synthetic demo and read `report.md`.
 4. Bump `SKILL_VERSION` in `scripts/util.py` and `CHANGELOG.md` when behavior
    changes.
-5. Keep the Agensi listing copy in the portfolio repo in sync.
+5. Keep the Agensi listing copy and the email-only reward rule in sync with
+   the portfolio repo.
