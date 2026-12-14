@@ -1,14 +1,18 @@
 # Agensi listing
 
-Ready-to-paste fields for the Agensi creator dashboard. The skill is free; the
-paid next step is the AI Proof Audit on the website, not a paywall on this repo.
+Listing copy and maintenance notes for the live Agensi listing:
+https://www.agensi.io/skills/rag-permission-test
+
+Status: live, free, security scanned, version 0.2.0. The skill is the free
+diagnostic; the paid next step is the AI Proof Audit on the website, not a
+paywall on this repo.
 
 Agensi blocks external links in the buyer-read fields: name, summary,
 description, FAQ, limitations, and support details. Do not paste the repository
 URL or the website URL into those fields. They can stay in the internal notes
 below.
 
-## Copy/paste fields
+## Listing copy
 
 **Name (max 60):** RAG Permission Test
 
@@ -154,34 +158,49 @@ package`; 30 files, under 1 MB, `SKILL.md` at the root)
 
 **Support:** Contact the creator through Agensi listing messages.
 
-## Submission checklist
+## Listing status
 
-1. Run `python3 scripts/rpt.py package` and confirm
-   `dist/rag-permission-test.zip` is under 50 MB with `SKILL.md` at the root.
-2. Go to `agensi.io/dashboard/submit` and upload the ZIP.
-3. Upload `assets/logo.png` as the logo. Use `assets/social-preview.png` for the
-   site or social card. Paste the name, summary, description,
-   see-it-in-action, compatibility, categories, tags, keywords, use cases,
-   permissions, and FAQ above.
-4. Set the price to Free.
-5. Check the detected permissions against the list above.
-6. Test with a connected agent before submitting: ask for the skill, create a
-   run, and confirm it refuses production data and does not print a token.
-7. Submit for the security scan and human review. The dashboard reports the
-   result by email and in the listing.
-8. After approval, copy the live listing URL into the portfolio kit page and the
-   delivery email. Do not claim it is live before the dashboard shows it.
+- **URL:** https://www.agensi.io/skills/rag-permission-test
+- **Status:** live; security scanned
+- **Price:** Free
+- **Version:** 0.2.0
 
-Do not paste the repository URL or the website URL into the buyer-read fields.
-Agensi blocks external links there. The listing is free; the paid AI Proof Audit
-stays on the website.
+The live page currently lists 26 text files. The local ZIP is 30 files because
+it also includes `assets/`, `AGENSI.md`, and `.gitignore`.
 
-## After publishing
+## Updating the listing
 
-The portfolio's `#agent-skill` section currently links to this repo for local
-install. Add the Agensi block there only after the listing is live:
+Text and price edits go live immediately. A new ZIP goes through review again.
+Use the Agensi dashboard or the creator MCP tools (`update_skill`,
+`upload_skill_media`).
 
+1. Change the copy above or the package files.
+2. If behavior changed, bump `SKILL_VERSION` in `scripts/util.py`,
+   `pyproject.toml`, and `CHANGELOG.md` together.
+3. Run `python3 -m unittest discover -s tests -v`.
+4. Run `python3 scripts/rpt.py package`.
+5. Upload the new ZIP only when the files changed. Text-only edits do not need
+   a new ZIP.
+6. Keep the listing free and do not add off-platform links to buyer-read fields.
+
+## Portfolio badge
+
+Use this HTML in the portfolio's `#agent-skill` section, where inline styles
+work:
+
+```html
+<a href="https://www.agensi.io/skills/rag-permission-test" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:9999px;background:#1f6feb;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:14px;text-decoration:none;line-height:1;border:1px solid #1a5fcc"><span style="font-weight:600">RAG Permission Test</span><span style="opacity:.85">on Agensi</span></a>
 ```
+
+The repo README uses a plain Markdown link because GitHub strips inline styles
+and `target` attributes.
+
+## Portfolio and distribution
+
+The listing is live. Add the Agensi link and this MCP block to the portfolio's
+`#agent-skill` section:
+
+```text
 Connect Agensi once:
 claude mcp add --transport http agensi https://mcp.agensi.io/mcp/auth
 
@@ -189,7 +208,7 @@ Then ask your agent:
 Use the RAG Permission Test skill.
 ```
 
-Do not add that block before the listing exists.
+The block is now allowed because the listing exists.
 
 ## Do not
 

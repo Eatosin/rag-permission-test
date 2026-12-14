@@ -25,7 +25,7 @@ the source ACL at query time, not whether the model writes a good paragraph.
 | `scripts/scoring.py` | Deterministic leak scoring and review state |
 | `scripts/report.py` | Unique `report.md` and `report.json` per run |
 | `references/` | Corpus spec, probe catalog, scoring rubric, report schema, threat model |
-| `tests/` | 62 offline tests |
+| `tests/` | 63 offline tests |
 | `examples/` | HTTP config and evidence examples |
 | `assets/` | 512×512 logo and 1200×630 social preview |
 

@@ -20,9 +20,12 @@
   for leak evidence, and list manual/missing probes under remediation.
 - External samples cannot imitate the corpus ACL markers.
 - Added `SECURITY.md`, DSH discovery at `.dsh/skills/rag-permission-test`, and
-  62 offline tests.
-- Replaced the poster-style cover with a standard 512×512 logo and a
-  1200×630 social preview, both with the 12-cell, 11-pass/1-fail matrix.
+  63 offline tests.
+- Replaced the poster-style cover with a 512×512 logo and a 1200×630 social
+  preview.
+- Refreshed the logo to the four-tile mark (three checks and one open padlock)
+  and removed off-platform links from the README and SKILL.md.
+- Recorded the live Agensi listing URL and the portfolio badge in `AGENSI.md`.
 
 ## 0.1.0
 

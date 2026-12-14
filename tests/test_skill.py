@@ -105,6 +105,23 @@ class SkillContractTests(unittest.TestCase):
         )[0]
         self.assertGreaterEqual(len(action), 700)
 
+    def test_agensi_listing_is_marked_live(self) -> None:
+        text = (ROOT / "AGENSI.md").read_text(encoding="utf-8")
+        self.assertIn("https://www.agensi.io/skills/rag-permission-test", text)
+        self.assertIn(
+            'href="https://www.agensi.io/skills/rag-permission-test"', text
+        )
+        for stale in (
+            "Ready-to-paste fields",
+            "Submission checklist",
+            "Do not claim it is live",
+            "Do not add that block before",
+        ):
+            self.assertNotIn(stale, text)
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn("Live on Agensi", readme)
+        self.assertIn("https://www.agensi.io/skills/rag-permission-test", readme)
+
 
 class TextContractTests(unittest.TestCase):
     def test_no_placeholder_text_in_docs(self) -> None:

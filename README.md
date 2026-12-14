@@ -5,6 +5,9 @@ permissions. It builds a five-document synthetic corpus with known ACLs, runs
 twelve probes across four personas, measures revocation lag, and writes a unique
 pass/fail report with evidence.
 
+**Live on Agensi:** [RAG Permission Test](https://www.agensi.io/skills/rag-permission-test)
+— free, security scanned.
+
 ## Why it exists
 
 Every RAG demo passes because it runs as an admin. The failure appears when a
@@ -152,7 +155,7 @@ python3 -m unittest discover -s tests -v
 python3 scripts/rpt.py --help
 ```
 
-62 offline tests cover scoring, CLI errors and JSON output, probe 11 semantics,
+63 offline tests cover scoring, CLI errors and JSON output, probe 11 semantics,
 report evidence, HTTP evidence, redirect auth stripping, safe zip extraction,
 packaging, and the repository contract.
 
