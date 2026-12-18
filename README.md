@@ -187,4 +187,4 @@ See `SECURITY.md` for reporting a problem.
 
 ## License
 
-MIT. See `LICENSE`.
+MIT. See `LICENSE.txt`.

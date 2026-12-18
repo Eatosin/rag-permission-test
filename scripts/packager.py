@@ -10,7 +10,7 @@ ROOT_FILES = (
     "README.md",
     "CHANGELOG.md",
     "SECURITY.md",
-    "LICENSE",
+    "LICENSE.txt",
     "pyproject.toml",
 )
 ROOT_DIRS = ("references", "scripts", "examples")
