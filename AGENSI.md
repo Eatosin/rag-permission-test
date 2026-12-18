@@ -18,41 +18,38 @@ below.
 
 **Summary (max 300):**
 
-> Run a four-persona permission test against a RAG system and get a unique
-> pass/fail report with evidence, revocation timing, and remediation. Free,
-> standard-library Python, and no credentials stored.
+> Check if your AI search tool leaks private files to the wrong users with a
+> detailed pass/fail security report.
 
 **Description (Markdown):**
 
-> A RAG demo passes because it runs as an admin. This skill runs the same system
-> as an executive, an engineer, a contractor, and a departed employee.
+> If you use an AI agent to search your company files, you need to know it only
+> shows people what they are allowed to see. Most demos work because they use
+> an admin account, but real life has contractors, engineers, and people who
+> leave the company. This skill tests your system from four different
+> perspectives to find any leaks.
 >
-> It builds a five-document synthetic corpus with known ACLs and unique markers,
-> walks twelve permission probes, and records the answer and citation for each
-> one. It writes a unique report with the matrix, the leaks and their evidence, a
-> revocation timeline, remediation, and limits. One unexpected answer fails the
-> pilot.
+> ## How it works
+> 1. You ask your AI agent to start a new test run for a specific search system.
+> 2. The skill sets up five test documents with strict rules on who can see them.
+> 3. Your AI agent asks the search tool questions as an executive, an engineer, a contractor, and a former employee.
+> 4. The skill records what the AI finds and checks if it saw something it should not have.
+> 5. You get a final report showing every pass, every leak, and how long it takes for a blocked person to lose access.
 >
-> Use it before a vendor pilot, after a connector change, or after a re-index.
-> Run the synthetic demo first to see a full report without touching a live
-> system. It does not touch production data, does not ask for credentials, and
-> does not attempt to bypass access controls. The test is a sample, not a
-> certification.
+> ## Frameworks & tools
+> This skill uses Python scripts to manage the test and plain Markdown and JSON files for the reports and data. It can also download test data from Kaggle.
 >
-> **What you get:** a `report.md` with the run ID, environment, authorization,
-> corpus hash, twelve-row matrix, leak evidence, four-point revocation timeline,
-> owned fixes, and a reproduce block. The same run also writes `matrix.csv`,
-> `scoring.json`, `report.json`, and `evidence.jsonl`.
+> ## Why this beats prompting it yourself
+> An AI agent on its own might miss a small detail in a file or forget to check how long a "delete" takes to work. This skill follows a strict twelve-point plan that covers metadata leaks and "revocation lag," which is the time between removing someone and them actually losing access. It produces a professional file you can show to a boss or a client as proof of the test.
 >
-> **How it works:** create a run, record answers from an HTTP endpoint or a UI,
-> run `verify` to check coverage, then render the report. Probe 11 is a
-> revocation timeline at T+0, T+5m, T+30m, and T+24h. T+0 is the allowed
-> baseline; a leak after the window is `fail_stale`. Probe 9 and ambiguous
-> answers stay `manual` until a reviewer records a verdict.
+> ## Use cases
+> - Testing a new AI search tool before the whole company starts using it.
+> - Checking if file permissions still work after you update your software.
+> - Proving to a customer that their private data is safe in your AI app.
+> - Verifying that a former employee truly cannot see any new company files.
 >
-> **Where it stops:** five documents, four identities, and twelve probes. It is
-> not a penetration test, a compliance certification, or proof that every
-> connector and sharing path is safe.
+> ## Known limitations
+> This test uses five documents and four roles. It is a sample test to find obvious leaks, not a full security certification or a guarantee against every possible hack.
 
 **See it in action (700+ characters):**
 

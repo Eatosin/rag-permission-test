@@ -12,6 +12,8 @@
   listing link stay email-only.
 - Added the demo command and package changes to the test suite.
 - Packaged the 27 text files and submitted version 0.3.0 to Agensi.
+- Applied Agensi's plain-language summary and description; the example session
+  was left unchanged.
 
 ## 0.2.0
 
