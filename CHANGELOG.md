@@ -11,6 +11,7 @@
 - Removed the public Agensi listing link from the README. The kit page and
   listing link stay email-only.
 - Added the demo command and package changes to the test suite.
+- Packaged the 27 text files and submitted version 0.3.0 to Agensi.
 
 ## 0.2.0
 

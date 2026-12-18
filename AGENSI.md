@@ -3,9 +3,9 @@
 Listing copy and maintenance notes for the live Agensi listing:
 https://www.agensi.io/skills/rag-permission-test
 
-Status: live, free, security scanned; current package version 0.3.0. The skill is the free
-diagnostic; the paid next step is the AI Proof Audit on the website, not a
-paywall on this repo.
+Status: live, free, security scanned. Version 0.2.0 is live; version 0.3.0 is
+pending review. The skill is the free diagnostic; the paid next step is the AI
+Proof Audit on the website, not a paywall on this repo.
 
 Agensi blocks external links in the buyer-read fields: name, summary,
 description, FAQ, limitations, and support details. Do not paste the repository
@@ -165,7 +165,7 @@ package`; 27 text files, under 1 MB, `SKILL.md` at the root)
 - **URL:** https://www.agensi.io/skills/rag-permission-test
 - **Status:** live; security scanned
 - **Price:** Free
-- **Version:** 0.3.0
+- **Version:** 0.2.0 live; 0.3.0 pending review
 
 The text package contains 27 files. `rpt package` produces the same set for
 upload; images, `AGENSI.md`, `.gitignore`, tests, and runs stay out.
