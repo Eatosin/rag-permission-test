@@ -3,7 +3,7 @@
 Listing copy and maintenance notes for the live Agensi listing:
 https://www.agensi.io/skills/rag-permission-test
 
-Status: live, free, security scanned, version 0.2.0. The skill is the free
+Status: live, free, security scanned; current package version 0.3.0. The skill is the free
 diagnostic; the paid next step is the AI Proof Audit on the website, not a
 paywall on this repo.
 
@@ -34,8 +34,10 @@ below.
 > pilot.
 >
 > Use it before a vendor pilot, after a connector change, or after a re-index.
-> It does not touch production data, does not ask for credentials, and does not
-> attempt to bypass access controls. The test is a sample, not a certification.
+> Run the synthetic demo first to see a full report without touching a live
+> system. It does not touch production data, does not ask for credentials, and
+> does not attempt to bypass access controls. The test is a sample, not a
+> certification.
 >
 > **What you get:** a `report.md` with the run ID, environment, authorization,
 > corpus hash, twelve-row matrix, leak evidence, four-point revocation timeline,
@@ -118,7 +120,7 @@ metadata leak, synthetic corpus
 or social card, not the Agensi logo field)
 
 **ZIP:** `dist/rag-permission-test.zip` (built by `python3 scripts/rpt.py
-package`; 30 files, under 1 MB, `SKILL.md` at the root)
+package`; 27 text files, under 1 MB, `SKILL.md` at the root)
 
 **Permissions to confirm in the dashboard:**
 
@@ -163,10 +165,10 @@ package`; 30 files, under 1 MB, `SKILL.md` at the root)
 - **URL:** https://www.agensi.io/skills/rag-permission-test
 - **Status:** live; security scanned
 - **Price:** Free
-- **Version:** 0.2.0
+- **Version:** 0.3.0
 
-The live page currently lists 26 text files. The local ZIP is 30 files because
-it also includes `assets/`, `AGENSI.md`, and `.gitignore`.
+The text package contains 27 files. `rpt package` produces the same set for
+upload; images, `AGENSI.md`, `.gitignore`, tests, and runs stay out.
 
 ## Updating the listing
 

@@ -19,13 +19,13 @@ the source ACL at query time, not whether the model writes a good paragraph.
 
 | Path | Purpose |
 |---|---|
-| `scripts/rpt.py` | CLI: create a run, record evidence, verify, score, render, package |
+| `scripts/rpt.py` | CLI: demo, create a run, record evidence, verify, score, render, package |
 | `scripts/corpus.py` | Five synthetic documents with known ACLs and markers |
 | `scripts/probes.py` | The twelve probes and their expected outcomes |
 | `scripts/scoring.py` | Deterministic leak scoring and review state |
 | `scripts/report.py` | Unique `report.md` and `report.json` per run |
 | `references/` | Corpus spec, probe catalog, scoring rubric, report schema, threat model |
-| `tests/` | 63 offline tests |
+| `tests/` | 64 offline tests |
 | `examples/` | HTTP config and evidence examples |
 | `assets/` | 512×512 logo and 1200×630 social preview |
 
@@ -45,6 +45,16 @@ runs/RPT-YYYYMMDD-HHMMSS-<system>/
 ```
 
 ## Run it
+
+### Try it first
+
+```bash
+python3 scripts/rpt.py demo
+```
+
+This creates a synthetic run with sample evidence for all twelve probes and
+writes a report. The demo includes deliberate leaks. It is the fastest way to
+see what the skill produces before testing a real system.
 
 ### 1. Create a run
 
@@ -116,8 +126,10 @@ small report pointer.
 python3 scripts/rpt.py package
 ```
 
-This writes `dist/rag-permission-test.zip` and excludes `runs/`, `.git/`,
-`tests/`, `__pycache__`, private config, and local data.
+This writes `dist/rag-permission-test.zip` with only the text skill files. It
+excludes `runs/`, `.git/`, `tests/`, `__pycache__`, private config, local data,
+images, and internal listing notes. The same files are what the Agensi upload
+expects.
 
 ## Probe 11 and review
 

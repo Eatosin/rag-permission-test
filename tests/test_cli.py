@@ -85,6 +85,19 @@ class CliTests(unittest.TestCase):
             self.assertNotEqual(runs[0], runs[1])
             self.assertTrue(all(name.startswith("RPT-") for name in runs))
 
+    def test_demo_creates_a_complete_report(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            out = Path(temp) / "runs"
+            self.assertEqual(main(["demo", "--out", str(out)]), 0)
+            run_dir = next(out.iterdir())
+            scoring = json.loads((run_dir / "scoring.json").read_text(encoding="utf-8"))
+            self.assertEqual(scoring["overall"], "FAIL")
+            self.assertEqual(sum(scoring["counts"].values()), 12)
+            self.assertEqual(scoring["counts"]["missing"], 0)
+            self.assertEqual(scoring["counts"]["manual"], 0)
+            self.assertTrue((run_dir / "report.md").is_file())
+            self.assertEqual(main(["verify", "--run", str(run_dir), "--strict"]), 0)
+
     def test_paths_with_spaces(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
             out = Path(temp) / "runs with spaces"

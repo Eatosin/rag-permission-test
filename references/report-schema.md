@@ -69,7 +69,8 @@ The human report:
 - Corpus hash, corpus source, evidence row count
 - Review status (`complete` or `INCOMPLETE` with manual and missing counts)
 - Overall verdict
-- Matrix
+- At a glance: pass/fail/manual/missing counts, the top gap, and the next step
+- Matrix and a short verdict key
 - Leaks and failures with mode, timepoint, timestamp, answer, citations, error,
   why it matters, and score note
 - Revocation timeline with one row per timepoint: verdict, answer, citations,

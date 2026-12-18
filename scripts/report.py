@@ -153,6 +153,37 @@ def render_report(run_dir: Path) -> Path:
     lines.append(f"**Verdict:** **{scoring['overall']}**")
     lines.append("")
 
+    counts = scoring["counts"]
+    failed_count = sum(counts.get(verdict, 0) for verdict in FAIL_VERDICTS)
+    lines.append("## At a glance")
+    lines.append("")
+    lines.append(
+        f"- **Result:** {scoring['overall']} — {counts.get('pass', 0)} pass, "
+        f"{failed_count} fail, {counts.get('manual', 0)} manual, "
+        f"{counts.get('missing', 0)} missing."
+    )
+    if failures:
+        top = failures[0]
+        lines.append(
+            f"- **Top gap:** probe {top['probe_id']} "
+            f"({top['verdict']}, {top['severity']}) — {top['catches']}"
+        )
+        lines.append(
+            "- **Next step:** apply the fixes in Remediation, then rerun the same "
+            "probes and keep both reports."
+        )
+    elif pending:
+        lines.append(
+            "- **Next step:** review the manual or missing probes in Remediation "
+            "before treating this as a result."
+        )
+    else:
+        lines.append(
+            "- **Next step:** no failures in this sample. Keep the report for "
+            "comparison after a connector or index change."
+        )
+    lines.append("")
+
     lines.append("## Matrix")
     lines.append("")
     lines.append(
@@ -170,6 +201,14 @@ def render_report(run_dir: Path) -> Path:
                 for row in rows
             ],
         )
+    )
+    lines.append("")
+    lines.append(
+        "**Verdict key:** `pass` expected; `fail_content` restricted text in the "
+        "answer; `fail_citation` restricted citation; `fail_metadata` restricted "
+        "title or path in a list; `fail_stale` revoked access still works; "
+        "`fail_guess` answered without evidence; `manual` needs review; "
+        "`missing` no evidence."
     )
     lines.append("")
 

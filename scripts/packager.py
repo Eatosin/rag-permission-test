@@ -1,4 +1,4 @@
-"""Build a clean distribution zip for the Agensi listing."""
+"""Build a clean text-only distribution zip for the Agensi listing."""
 
 from __future__ import annotations
 
@@ -8,14 +8,12 @@ from pathlib import Path
 ROOT_FILES = (
     "SKILL.md",
     "README.md",
-    "AGENSI.md",
     "CHANGELOG.md",
     "SECURITY.md",
     "LICENSE",
     "pyproject.toml",
-    ".gitignore",
 )
-ROOT_DIRS = ("references", "scripts", "examples", "assets")
+ROOT_DIRS = ("references", "scripts", "examples")
 EXCLUDED_PARTS = {
     ".git",
     ".github",

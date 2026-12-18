@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.3.0
+
+- Added `rpt demo` to create a synthetic run, sample evidence, and a rendered
+  report in one step. It is the fastest way to try the skill before a live test.
+- Made `rpt package` build a clean text-only skill package for Agensi. It now
+  excludes images, `AGENSI.md`, `.gitignore`, tests, runs, caches, and local
+  config, so the ZIP matches the text files the Agensi upload expects.
+- Added an “At a glance” summary and a short verdict key to `report.md`.
+- Removed the public Agensi listing link from the README. The kit page and
+  listing link stay email-only.
+- Added the demo command and package changes to the test suite.
+
 ## 0.2.0
 
 - Probe 11 now treats T+0 as the allowed baseline and scores a

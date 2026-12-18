@@ -26,7 +26,7 @@ def make_run(root: Path, name: str = "RPT-test") -> Path:
             "authorization": "Security review, ticket SEC-42",
             "notes": "synthetic corpus",
             "created_at": "2026-01-01T00:00:00Z",
-            "skill_version": "0.2.0",
+            "skill_version": "0.3.0",
             "corpus_hash": acl["corpus_hash"],
             "source": "synthetic",
             "git_commit": "test",

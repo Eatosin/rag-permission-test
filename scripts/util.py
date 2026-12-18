@@ -11,7 +11,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable
 
-SKILL_VERSION = "0.2.0"
+SKILL_VERSION = "0.3.0"
 
 
 def utc_now() -> datetime:

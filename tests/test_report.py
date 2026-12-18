@@ -37,6 +37,9 @@ class ReportTests(unittest.TestCase):
 
             self.assertIn(f"**Report ID:** `{run_dir.name}`", report)
             self.assertIn("**Verdict:** **FAIL**", report)
+            self.assertIn("## At a glance", report)
+            self.assertIn("**Verdict key:**", report)
+            self.assertIn("**Next step:**", report)
             self.assertIn("## Matrix", report)
             self.assertIn("## Leaks and failures", report)
             self.assertIn("### 3: fail_content (high)", report)
@@ -100,6 +103,7 @@ class ReportTests(unittest.TestCase):
             append_row(run_dir, "9", verdict="manual", notes="needs review")
             report = render_report(run_dir).read_text(encoding="utf-8")
             self.assertIn("**Verdict:** **INCOMPLETE**", report)
+            self.assertIn("review the manual or missing probes", report)
             self.assertIn("The overall verdict stays INCOMPLETE", report)
             self.assertNotIn("No remediation required by this sample.", report)
 

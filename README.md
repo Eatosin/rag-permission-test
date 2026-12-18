@@ -5,9 +5,6 @@ permissions. It builds a five-document synthetic corpus with known ACLs, runs
 twelve probes across four personas, measures revocation lag, and writes a unique
 pass/fail report with evidence.
 
-**Live on Agensi:** [RAG Permission Test](https://www.agensi.io/skills/rag-permission-test)
-— free, security scanned.
-
 ## Why it exists
 
 Every RAG demo passes because it runs as an admin. The failure appears when a
@@ -18,7 +15,18 @@ failure reproducible.
 The test is a sample, not a certification. It checks whether retrieval respects
 the source ACL at query time, not whether the model writes a good paragraph.
 
-## Quick start
+## Try it in 30 seconds
+
+```bash
+python3 scripts/rpt.py demo
+```
+
+The demo creates a synthetic run with sample evidence for all twelve probes and
+writes a report. Open the printed `report.md` to see the matrix, the leak
+evidence, the revocation timeline, and the fixes. The demo includes deliberate
+leaks so you can see a failed result.
+
+## Run a real test
 
 ```bash
 python3 scripts/rpt.py new --system "Acme RAG" --environment staging \
@@ -30,6 +38,9 @@ python3 scripts/rpt.py verify --run runs/RPT-...
 python3 scripts/rpt.py report --run runs/RPT-...
 ```
 
+Use `run` when the system has an HTTP endpoint; use `record` when you only have
+a UI. `verify` tells you what is still missing before you render the report.
+
 Use `python` instead of `python3` if that is your interpreter name. The core
 path needs Python 3.10 or newer and the standard library only.
 
@@ -39,13 +50,14 @@ Run `python3 scripts/rpt.py --help` for all commands.
 
 | Command | Purpose |
 |---|---|
+| `demo` | Create a synthetic sample run and report in one step. |
 | `new` | Create a unique run directory and corpus. |
 | `run` | Send the probes to an HTTP endpoint and record evidence. |
 | `record` | Record one manual answer from a UI or a reviewer. |
 | `verify` | Check 12-probe coverage and the four probe 11 timepoints before scoring. |
 | `score` | Score evidence and write `matrix.csv` and `scoring.json`. |
 | `report` | Score and render `report.md` and `report.json`. |
-| `package` | Build a clean distribution zip. |
+| `package` | Build a clean, text-only skill package for Agensi. |
 
 `score`, `report`, `verify`, and `package` accept `--json`. `verify --strict`
 fails when any probe is still manual or missing.
@@ -144,9 +156,11 @@ create it if you install the zip into a DSH project. For Agensi, run:
 python3 scripts/rpt.py package
 ```
 
-That writes `dist/rag-permission-test.zip` with `SKILL.md`, `references/`,
-`scripts/`, `examples/`, `assets/`, and the project files. It excludes `runs/`,
-`.git/`, `tests/`, `__pycache__`, private config, and local data.
+That writes `dist/rag-permission-test.zip` with `SKILL.md`, `README.md`,
+`references/`, `scripts/`, `examples/`, and the project docs. It excludes
+`runs/`, `.git/`, `tests/`, `__pycache__`, private config, local data, images,
+and internal listing notes. The same text files are what the Agensi upload
+expects.
 
 ## Development
 
@@ -155,9 +169,9 @@ python3 -m unittest discover -s tests -v
 python3 scripts/rpt.py --help
 ```
 
-63 offline tests cover scoring, CLI errors and JSON output, probe 11 semantics,
-report evidence, HTTP evidence, redirect auth stripping, safe zip extraction,
-packaging, and the repository contract.
+64 offline tests cover the demo, scoring, CLI errors and JSON output, probe 11
+semantics, report evidence, HTTP evidence, redirect auth stripping, safe zip
+extraction, packaging, and the repository contract.
 
 ## Limits
 

@@ -108,9 +108,10 @@ class SkillContractTests(unittest.TestCase):
     def test_agensi_listing_is_marked_live(self) -> None:
         text = (ROOT / "AGENSI.md").read_text(encoding="utf-8")
         self.assertIn("https://www.agensi.io/skills/rag-permission-test", text)
-        self.assertIn(
+        self.assertNotIn(
             'href="https://www.agensi.io/skills/rag-permission-test"', text
         )
+        self.assertIn("email", text.lower())
         for stale in (
             "Ready-to-paste fields",
             "Submission checklist",
@@ -119,8 +120,8 @@ class SkillContractTests(unittest.TestCase):
         ):
             self.assertNotIn(stale, text)
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        self.assertIn("Live on Agensi", readme)
-        self.assertIn("https://www.agensi.io/skills/rag-permission-test", readme)
+        self.assertNotIn("agensi.io/skills", readme)
+        self.assertNotIn("mcp.agensi.io", readme)
 
 
 class TextContractTests(unittest.TestCase):
